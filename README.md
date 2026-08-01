@@ -1,8 +1,10 @@
-# pipen-email
-
-Email notifications for [pipen](https://github.com/pwwang/pipen) pipelines on status changes.
-
-Uses Python stdlib `smtplib` + `email.message` — zero additional dependencies beyond `pipen`.
+<div align="center">
+    <img src="pipen-email.png" width="300" alt="pipen-email logo" />
+    <p>Email notifications for <a href="https://github.com/pwwang/pipen">pipen</a> pipelines on status changes.
+    <br />
+    Uses Python stdlib `smtplib` + `email.message` — zero additional dependencies beyond `pipen`.
+    </p>
+</div>
 
 ## Installation
 
@@ -106,54 +108,54 @@ All options live in `pipen.config.plugin_opts`. Set them via `Pipen(plugin_opts=
 
 ### SMTP connection
 
-| Key | Default | Description |
-|---|---|---|
-| `email_host` | `None` | SMTP server hostname. **Must** be set for any emails to send. |
-| `email_port` | `25` | SMTP server port |
-| `email_use_tls` | `False` | Use STARTTLS on connect |
-| `email_use_ssl` | `False` | Use SMTPS (SSL on port 465) |
-| `email_username` | `None` | SMTP auth username |
-| `email_password` | `None` | SMTP auth password |
-| `email_timeout` | `30` | SMTP connection timeout in seconds |
+| Key              | Default | Description                                                   |
+| ---------------- | ------- | ------------------------------------------------------------- |
+| `email_host`     | `None`  | SMTP server hostname. **Must** be set for any emails to send. |
+| `email_port`     | `25`    | SMTP server port                                              |
+| `email_use_tls`  | `False` | Use STARTTLS on connect                                       |
+| `email_use_ssl`  | `False` | Use SMTPS (SSL on port 465)                                   |
+| `email_username` | `None`  | SMTP auth username                                            |
+| `email_password` | `None`  | SMTP auth password                                            |
+| `email_timeout`  | `30`    | SMTP connection timeout in seconds                            |
 
 ### Email envelope
 
-| Key | Default | Description |
-|---|---|---|
-| `email_from` | `"pipen@localhost"` | From address |
-| `email_to` | `None` | To address(es) — comma-separated string or list |
-| `email_cc` | `None` | CC address(es) — comma-separated string or list |
-| `email_bcc` | `None` | BCC address(es) — comma-separated string or list |
-| `email_subject_prefix` | `"[pipen]"` | Prefix prepended to every subject line |
+| Key                    | Default             | Description                                      |
+| ---------------------- | ------------------- | ------------------------------------------------ |
+| `email_from`           | `"pipen@localhost"` | From address                                     |
+| `email_to`             | `None`              | To address(es) — comma-separated string or list  |
+| `email_cc`             | `None`              | CC address(es) — comma-separated string or list  |
+| `email_bcc`            | `None`              | BCC address(es) — comma-separated string or list |
+| `email_subject_prefix` | `"[pipen]"`         | Prefix prepended to every subject line           |
 
 ### Pipeline lifecycle
 
-| Key | Default | Description |
-|---|---|---|
-| `email_on_start` | `True` | Send email when pipeline starts |
-| `email_on_complete` | `True` | Send email when pipeline finishes (success or failure) |
+| Key                 | Default | Description                                            |
+| ------------------- | ------- | ------------------------------------------------------ |
+| `email_on_start`    | `True`  | Send email when pipeline starts                        |
+| `email_on_complete` | `True`  | Send email when pipeline finishes (success or failure) |
 
 ### Process lifecycle
 
-| Key | Default | Description |
-|---|---|---|
-| `email_on_proc_start` | `True` | Send email when a process starts |
-| `email_on_proc_done` | `True` | Send email when a process completes, fails, or returns cached |
-| `email_on_proc_shutdown` | `True` | Send email when a process receives a signal (SIGTERM, SIGKILL, etc.) |
+| Key                      | Default | Description                                                          |
+| ------------------------ | ------- | -------------------------------------------------------------------- |
+| `email_on_proc_start`    | `True`  | Send email when a process starts                                     |
+| `email_on_proc_done`     | `True`  | Send email when a process completes, fails, or returns cached        |
+| `email_on_proc_shutdown` | `True`  | Send email when a process receives a signal (SIGTERM, SIGKILL, etc.) |
 
 > **Note:** `email_on_proc_done` covers all terminal statuses — completed, failed, and cached. There is no separate `email_on_proc_failed` toggle. When a process fails, the email body includes the failed job's script path, stdout/stderr file paths, and full stderr content.
 
 ### Job lifecycle
 
-| Key | Default | Description |
-|---|---|---|
-| `email_on_job` | `False` | Enable batched job status digest emails |
-| `email_batch_interval` | `60` | Minimum seconds between job digest emails |
+| Key                    | Default | Description                               |
+| ---------------------- | ------- | ----------------------------------------- |
+| `email_on_job`         | `False` | Enable batched job status digest emails   |
+| `email_batch_interval` | `60`    | Minimum seconds between job digest emails |
 
 ### Logging
 
-| Key | Default | Description |
-|---|---|---|
+| Key              | Default  | Description                                                                                                             |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `email_loglevel` | `"info"` | Log level for email send events. One of `"debug"`, `"info"`, `"warning"`, `"error"`, or `"critical"`. Case-insensitive. |
 
 ## How It Works
