@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from pipen import Pipen, Proc
     from pipen.job import Job
 
-__version__ = "0.0.0"
+__version__ = "0.0.1"
 
 logger = get_logger("email")
 
