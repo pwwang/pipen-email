@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipen-email"
+dynamic = ["version"]
+description = "Email notifications for pipen pipelines on status changes."
+authors = [{name = "pwwang", email = "pwwang@pwwang.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pipen>=1.1",
+]
+
+[tool.hatch.version]
+path = "pipen_email.py"
+
+[project.urls]
+Homepage = "https://github.com/pwwang/pipen-email"
+Repository = "https://github.com/pwwang/pipen-email"
+
+[project.entry-points.pipen]
+email = "pipen_email:email_plugin"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=6",
+    "pytest-asyncio>=0.24",
+    "aiosmtpd>=1.4.6",
+    "ruff>=0.16.1",
+    "mypy>=1.19.1",
+]
+
+[tool.pytest.ini_options]
+addopts = "-v --cov pipen_email --cov-report term-missing"
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 88
+target-version = ['py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.mypy]
+ignore_missing_imports = true
+allow_redefinition = true
+disable_error_code = ["attr-defined", "no-redef", "union-attr", "import"]
+show_error_codes = true
+strict_optional = false
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+ignore = ["BLE001"]
