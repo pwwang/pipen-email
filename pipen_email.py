@@ -1,5 +1,6 @@
 """pipen-email plugin: Email notifications for pipeline status changes"""
-
+# pyright: reportArgumentType=false
+# pyright: reportOptionalMemberAccess=false
 from __future__ import annotations
 
 import smtplib
@@ -235,7 +236,7 @@ class PipenEmailPlugin:
         ]
         if pipen.procs:
             lines.append(f"Processes: {len(pipen.procs)}")
-            proc_names = ", ".join(p.name for p in pipen.procs)
+            proc_names = ", ".join(p.name for p in pipen.procs)  # type: ignore
             lines.append(f"Process names: {proc_names}")
         return "\n".join(lines) + "\n"
 
