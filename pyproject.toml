@@ -58,3 +58,8 @@ ignore = ["BLE001"]
 
 [tool.uv]
 prerelease = "allow"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.141.1",
+]
