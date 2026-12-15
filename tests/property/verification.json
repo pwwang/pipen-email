@@ -1,0 +1,12 @@
+{
+ "repo": "pipen-email",
+ "suite": {
+  "rc": 0,
+  "wall_s": 0.74,
+  "tail": "......                                                                   [100%]\n============================= slowest 5 durations ==============================\n0.10s call     tests/property/test_plugin_invariants.py::test_send_email_headers_prefix_and_timeout\n0.06s call     tests/property/test_plugin_invariants.py::test_on_init_is_idempotent_and_preserves_overrides\n0.06s call     tests/property/test_plugin_invariants.py::test_get_recipients_flattens_in_order_without_mutating_config\n0.06s call     tests/property/test_plugin_invariants.py::test_job_hooks_accumulate_order_and_proc_done_clears\n0.03s call     tests/property/test_plugin_invariants.py::test_pipeline_body_reports_names_in_order\n6 passed in 0.52s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [],
+ "errors": []
+}
