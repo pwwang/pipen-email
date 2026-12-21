@@ -15,14 +15,13 @@ from hypothesis import given, settings, strategies as st
 
 from pipen_email import PipenEmailPlugin
 
-# Address-like tokens: non-empty, safe header characters, unicode and dashes ok.
+# Safe header characters for arbitrary option keys/values.
 _ADDR_CHARS = st.one_of(
     st.characters(whitelist_categories=("L", "N")),
     st.sampled_from("-_.+"),
 )
-_ADDR = st.text(alphabet=_ADDR_CHARS, min_size=1, max_size=16).filter(
-    lambda s: s.strip() == s
-)
+# Valid email addresses, so EmailMessage header parsing succeeds on all Pythons.
+_ADDR = st.emails()
 # Safe single-line text for headers (unicode, dashes, internal spaces).
 _SAFE_TEXT_CHARS = st.one_of(
     st.characters(whitelist_categories=("L", "N")),
